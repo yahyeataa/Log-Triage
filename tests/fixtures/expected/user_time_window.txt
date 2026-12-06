@@ -1,0 +1,7 @@
+TIMESTAMP            | USER | IP            | ACTION    | STATUS  | SOURCE                   | LINE | MESSAGE                        
+---------------------+------+---------------+-----------+---------+--------------------------+------+--------------------------------
+2026-01-12 09:04:50Z | bob  | 198.51.100.42 | login     | failure | data/raw/auth_sample.csv | 3    | Invalid password attempt 1     
+2026-01-12 09:04:50Z | bob  | 198.51.100.42 | login     | failure | data/raw/auth_sample.csv | 4    | Invalid password attempt 2     
+2026-01-12 09:07:02Z | bob  | 198.51.100.42 | http_post | failure | data/raw/web_access.json | 10   | /api/login                     
+2026-01-12 09:07:45Z | bob  | 198.51.100.42 | http_post | success | data/raw/web_access.json | 18   | /api/login                     
+2026-01-12 09:12:03Z | bob  | 198.51.100.42 | login     | success | data/raw/auth_sample.csv | 5    | VPN login succeeded after retry

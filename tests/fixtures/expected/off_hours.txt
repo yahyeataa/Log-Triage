@@ -1,0 +1,7 @@
+TIMESTAMP            | REASON       | USER       | IP            | ACTION | STATUS  | SOURCE                   | MESSAGE                        
+---------------------+--------------+------------+---------------+--------+---------+--------------------------+--------------------------------
+2026-01-12 19:15:33Z | after 18:00  | frank      | 10.0.2.40     | login  | success | data/raw/auth_sample.csv | After-hours maintenance login  
+2026-01-12 22:40:05Z | after 18:00  | admin      | 198.51.100.99 | login  | failure | data/raw/auth_sample.csv | Brute force SSH attempt blocked
+2026-01-13 06:30:11Z | before 08:00 | grace      | 192.168.1.50  | login  | success | data/raw/auth_sample.csv | Early shift console login      
+2026-01-17 14:10:25Z | weekend      | frank      | 203.0.113.19  | login  | failure | data/raw/auth_sample.csv | Weekend VPN login denied       
+2026-01-18 11:02:49Z | weekend      | svc_deploy | 172.16.5.12   | login  | success | data/raw/auth_sample.csv | Weekend scheduled deployment   

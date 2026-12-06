@@ -1,0 +1,66 @@
+[
+  {
+    "@timestamp": "2026-01-12T09:06:15Z",
+    "client_ip": "10.0.1.15",
+    "user": "alice",
+    "method": "GET",
+    "status": 200,
+    "path": "/dashboard"
+  },
+  {
+    "@timestamp": "2026-01-12T09:07:02Z",
+    "client_ip": "198.51.100.42",
+    "user": "bob",
+    "method": "POST",
+    "status": 401,
+    "path": "/api/login"
+  },
+  {
+    "@timestamp": "2026-01-12T09:07:45Z",
+    "client_ip": "198.51.100.42",
+    "user": "bob",
+    "method": "POST",
+    "status": 200,
+    "path": "/api/login"
+  },
+  {
+    "@timestamp": "2026-01-12T10:15:00+02:00",
+    "client_ip": "203.0.113.77",
+    "user": "-",
+    "method": "GET",
+    "status": 404,
+    "path": "/.env"
+  },
+  {
+    "@timestamp": "2026-01-12T11:20:10Z",
+    "client_ip": "172.16.5.10",
+    "user": "svc_backup",
+    "method": "POST",
+    "status": 201,
+    "path": "/api/snapshots"
+  },
+  {
+    "@timestamp": "2026-01-12T14:23:00Z",
+    "client_ip": "203.0.113.77",
+    "user": "dana",
+    "method": "POST",
+    "status": 403,
+    "path": "/admin/settings"
+  },
+  {
+    "@timestamp": "2026-01-12T19:16:05Z",
+    "client_ip": "10.0.2.40",
+    "user": "frank",
+    "method": "GET",
+    "status": 200,
+    "path": "/ops/maintenance"
+  },
+  {
+    "@timestamp": "2026-01-17T14:11:30Z",
+    "client_ip": "203.0.113.19",
+    "user": "frank",
+    "method": "POST",
+    "status": 401,
+    "path": "/vpn/portal"
+  }
+]

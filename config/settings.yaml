@@ -1,0 +1,131 @@
+business_hours:
+  start_hour: 8
+  end_hour: 18
+  timezone: "UTC"
+  weekend_days: [5, 6]
+
+default_timezone: "UTC"
+
+internal_ranges:
+  - "10.0.0.0/8"
+  - "172.16.0.0/12"
+  - "192.168.0.0/16"
+  - "127.0.0.0/8"
+  - "::1/128"
+  - "fc00::/7"
+
+field_aliases:
+  timestamp:
+    - "timestamp"
+    - "time"
+    - "ts"
+    - "@timestamp"
+    - "datetime"
+    - "date"
+    - "created_at"
+  user:
+    - "user"
+    - "username"
+    - "user_name"
+    - "account"
+    - "acct"
+    - "actor"
+  ip:
+    - "ip"
+    - "source_ip"
+    - "src_ip"
+    - "client_ip"
+    - "remote_addr"
+    - "remote_ip"
+  action:
+    - "action"
+    - "event"
+    - "event_type"
+    - "method"
+    - "operation"
+    - "op"
+    - "command"
+  status:
+    - "status"
+    - "outcome"
+    - "result"
+    - "status_code"
+    - "state"
+  message:
+    - "message"
+    - "msg"
+    - "details"
+    - "detail"
+    - "description"
+    - "path"
+
+status_map:
+  success: "success"
+  ok: "success"
+  accepted: "success"
+  allow: "success"
+  allowed: "success"
+  pass: "success"
+  passed: "success"
+  succeeded: "success"
+  "200": "success"
+  "201": "success"
+  "204": "success"
+  failure: "failure"
+  fail: "failure"
+  failed: "failure"
+  deny: "failure"
+  denied: "failure"
+  reject: "failure"
+  rejected: "failure"
+  blocked: "failure"
+  invalid: "failure"
+  error: "failure"
+  unauthorized: "failure"
+  "401": "failure"
+  "403": "failure"
+  "404": "failure"
+  "500": "failure"
+
+action_map:
+  login: "login"
+  logon: "login"
+  signin: "login"
+  sign_in: "login"
+  auth: "login"
+  authenticate: "login"
+  sshd: "login"
+  sshd_auth: "login"
+  logout: "logout"
+  logoff: "logout"
+  signout: "logout"
+  sign_out: "logout"
+  sudo: "sudo"
+  su: "sudo"
+  password_change: "password_change"
+  passwd: "password_change"
+  get: "http_get"
+  post: "http_post"
+  put: "http_put"
+  delete: "http_delete"
+
+timestamp_formats:
+  - "%Y-%m-%d %H:%M:%S"
+  - "%Y-%m-%dT%H:%M:%S"
+  - "%Y-%m-%dT%H:%M:%S%z"
+  - "%Y-%m-%d %H:%M:%S%z"
+  - "%Y-%m-%dT%H:%M:%S.%f%z"
+  - "%Y-%m-%d %H:%M:%S.%f%z"
+  - "%Y-%m-%d %H:%M:%S.%f"
+  - "%b %d %H:%M:%S"
+  - "%d/%b/%Y:%H:%M:%S %z"
+
+text_patterns:
+  - name: "sshd_auth"
+    pattern: '^(?P<timestamp>(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)|(?:[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}))\s+\S+\s+(?P<action>sshd)(?:\[\d+\])?:\s+(?P<status>Accepted|Failed)\s+(?P<message>(?:publickey|password)\s+for\s+(?:invalid\s+user\s+)?(?P<user>\S+)\s+from\s+(?P<ip>\S+).*)$'
+  - name: "sudo_syslog"
+    pattern: '^(?P<timestamp>(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)|(?:[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}))\s+\S+\s+(?P<action>sudo)(?:\[\d+\])?:\s+(?P<user>\S+)\s+:\s+(?P<message>.*)$'
+  - name: "kv_syslog"
+    pattern: '^(?P<timestamp>(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)|(?:[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}))\s+\S+\s+\S+:\s+user=(?P<user>\S+)\s+ip=(?P<ip>\S+)\s+action=(?P<action>\S+)\s+status=(?P<status>\S+)(?:\s+msg=(?P<message>.+))?$'
+  - name: "apache_clf"
+    pattern: '^(?P<ip>\S+)\s+\S+\s+(?P<user>\S+)\s+\[(?P<timestamp>[^\]]+)\]\s+"(?P<action>[A-Z]+)\s+(?P<message>[^"]+)"\s+(?P<status>\d{3})\s+\d+$'
